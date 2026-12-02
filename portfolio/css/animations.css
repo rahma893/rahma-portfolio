@@ -1,0 +1,361 @@
+/* ============================================
+   Motion Design System — Performance-first CSS
+   Uses transform & opacity; respects reduced motion
+   ============================================ */
+
+/* 1. Brief Non-Blocking Page Entrance Progress Line */
+.boot-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 95;
+  background: linear-gradient(90deg, transparent, var(--accent-2), var(--accent-bright), transparent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+html.js .boot-bar.is-running {
+  animation: boot-sweep 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes boot-sweep {
+  0% { transform: scaleX(0); opacity: 1; }
+  75% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+
+/* 2. Ambient Drifting Background Orbs */
+.ambient-orb--1 {
+  animation: orb-drift-1 18s ease-in-out infinite alternate;
+}
+
+.ambient-orb--2 {
+  animation: orb-drift-2 22s ease-in-out infinite alternate;
+}
+
+.ambient-orb--3 {
+  animation: orb-drift-3 20s ease-in-out infinite alternate;
+}
+
+@keyframes orb-drift-1 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-45px, 35px, 0) scale(1.08); }
+}
+
+@keyframes orb-drift-2 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(50px, -40px, 0) scale(1.1); }
+}
+
+@keyframes orb-drift-3 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-35px, -30px, 0) scale(1.06); }
+}
+
+/* 3. Hero Masked Text Reveal & Staggered Entrance */
+.reveal-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.reveal-line__inner {
+  display: block;
+}
+
+html.js .reveal-line__inner {
+  opacity: 0;
+  transform: translateY(105%);
+}
+
+html.js.is-ready .reveal-line__inner {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    transform 0.78s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.55s ease;
+  transition-delay: calc(var(--stagger, 0) * 95ms);
+}
+
+html.js .hero-stagger {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+html.js.is-ready .hero-stagger {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.6s ease;
+  transition-delay: calc(var(--stagger, 0) * 85ms);
+}
+
+/* 4. Hero Pipeline Floating & SVG Flow Animations */
+.hero-pipeline-card {
+  animation: hero-float 7.5s ease-in-out infinite;
+}
+
+@keyframes hero-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-9px); }
+}
+
+.float-badge--db {
+  animation: badge-float-a 5.6s ease-in-out infinite;
+}
+
+.float-badge--stream {
+  animation: badge-float-b 6.4s ease-in-out infinite;
+}
+
+.float-badge--cloud {
+  animation: badge-float-c 6s ease-in-out infinite;
+}
+
+@keyframes badge-float-a {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(4px, -8px, 0); }
+}
+
+@keyframes badge-float-b {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-5px, 8px, 0); }
+}
+
+@keyframes badge-float-c {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(6px, -6px, 0); }
+}
+
+/* Flowing dashed SVG connectors */
+.hp-line,
+.proj-flow-line {
+  animation: dash-flow 2.4s linear infinite;
+}
+
+@keyframes dash-flow {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* Pulsing status indicator dots */
+.pulse-dot,
+.hp-pulse,
+.proj-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: soft-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes soft-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.84); }
+}
+
+.hp-bar--1 {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: bar-breathe 3.8s ease-in-out infinite;
+}
+
+.hp-bar--2 {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: bar-breathe 4.4s ease-in-out infinite reverse;
+}
+
+@keyframes bar-breathe {
+  0%, 100% { transform: scaleX(1); opacity: 0.95; }
+  50% { transform: scaleX(0.82); opacity: 0.65; }
+}
+
+/* 5. Scroll-Triggered Reveal System */
+.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+html.js .reveal {
+  opacity: 0;
+  transform: translateY(24px) scale(0.985);
+}
+
+html.js .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--stagger, 0) * 70ms);
+}
+
+/* Eyebrow accent line expansion on section reveal */
+html.js .section-heading .eyebrow::before {
+  transform: scaleX(0);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+}
+
+html.js .section-heading.is-visible .eyebrow::before {
+  transform: scaleX(1);
+}
+
+/* 6. Featured Project Animated Glowing Edge Treatment */
+.project-card--featured::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(125deg, rgba(140, 240, 252, 0.72), rgba(53, 200, 220, 0.12) 38%, rgba(53, 200, 220, 0.12) 62%, rgba(91, 226, 242, 0.68));
+  background-size: 220% 220%;
+  animation: border-shimmer 7s ease-in-out infinite;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 4;
+}
+
+@keyframes border-shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* 7. Interactive Hover Elevation & Cyan Glow on Cards */
+.project-card,
+.skill-card,
+.cert-card,
+.service-card,
+.fact-card,
+.edu-card,
+.exp-card,
+.roadmap-card {
+  transition:
+    border-color 0.28s ease,
+    box-shadow 0.32s ease,
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-card:hover {
+  border-color: rgba(91, 226, 242, 0.65);
+  box-shadow: var(--shadow-glow);
+  transition-delay: 0s !important;
+}
+
+.project-card.is-tilting {
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.08s ease-out !important;
+  transition-delay: 0s !important;
+}
+
+.skill-card:hover,
+.cert-card:hover,
+.service-card:hover,
+.fact-card:hover,
+.edu-card:hover,
+.exp-card:hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-4px);
+  transition-delay: 0s !important;
+}
+
+.skill-card:hover .icon-bubble,
+.service-card:hover .icon-bubble {
+  transform: translateY(-2px) scale(1.06);
+  border-color: var(--accent-2);
+  box-shadow: 0 0 18px rgba(53, 200, 220, 0.26);
+}
+
+/* Subtle tech-chip micro-animation when hovering a project card */
+.project-card:hover .chip {
+  border-color: rgba(91, 226, 242, 0.38);
+}
+
+/* Subtle organic floating motion on skill icons */
+.tech-tile__icon {
+  animation: icon-breathe 5.2s ease-in-out infinite;
+  animation-delay: calc(var(--icon-i, 0) * 320ms);
+}
+
+@keyframes icon-breathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.5px); }
+}
+
+/* 8. Button Sheen Sweep Effect */
+.btn--sheen::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 75%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.36), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn--sheen:hover::before {
+  left: 145%;
+}
+
+/* 9. Project Filter Re-entry Animation */
+@keyframes card-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.project-card.is-filtered-in {
+  animation: card-pop-in 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--stagger, 0) * 65ms);
+}
+
+/* 10. Modal & Toast Entrance Animations */
+.modal.is-open .modal__backdrop {
+  animation: fade-in 0.25s ease forwards;
+}
+
+.modal.is-open .modal__dialog {
+  animation: modal-in 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Subject field highlight pulse when jumped from Services CTA */
+@keyframes input-highlight {
+  0% { box-shadow: 0 0 0 0 rgba(91, 226, 242, 0.55); border-color: var(--accent-bright); }
+  100% { box-shadow: 0 0 0 12px rgba(91, 226, 242, 0); border-color: var(--line); }
+}
+
+input.is-highlighted {
+  animation: input-highlight 1.1s ease-out;
+}
